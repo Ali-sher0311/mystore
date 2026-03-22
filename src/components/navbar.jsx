@@ -38,7 +38,7 @@ const Navbar = () => {
       if (search.trim() !== "") {
         navigate(`/search?q=${search}`);
       }
-    }, 500); // 500ms debounce
+    }, 500);
 
     return () => clearTimeout(delay);
   }, [search]);
@@ -50,7 +50,6 @@ const Navbar = () => {
 
         {/* LEFT */}
         <div className="flex items-center gap-4">
-
           <button className="md:hidden" onClick={() => setOpen(true)}>
             <TableOfContents size={30} />
           </button>
@@ -116,7 +115,6 @@ const Navbar = () => {
           <Link to="/login">
             <CircleUserRound size={30} />
           </Link>
-
         </div>
       </div>
 
@@ -129,13 +127,16 @@ const Navbar = () => {
 
         <div className="flex flex-col gap-6 px-6">
           <Link to="/" onClick={() => setOpen(false)}>Home</Link>
+          <Link to="/about" onClick={() => setOpen(false)}>About</Link> {/* ✅ FIX */}
           <Link to="/shop" onClick={() => setOpen(false)}>Shop</Link>
 
           {categories.map((cat) => (
-            <Link key={cat.id} to={`/shop?category=${cat.input}`}>
+            <Link key={cat.id} to={`/shop?category=${cat.input}`} onClick={() => setOpen(false)}>
               {cat.input}
             </Link>
           ))}
+
+          <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link> {/* ✅ FIX */}
         </div>
       </div>
 
