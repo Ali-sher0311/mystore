@@ -8,7 +8,7 @@ import Checkout from "./pages/user/Checkout";
 import Invoice from "./pages/user/Invoice";
 
 // ADMIN PAGES
-import AddProduct from "./pages/admin/AddProduct";
+import AddProduct from "./pages/admin/addProduct";
 import AddCatagory from "./pages/admin/AddCategory";
 import Orders from "./pages/admin/Orders";
 
