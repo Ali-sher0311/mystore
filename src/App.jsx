@@ -1,13 +1,18 @@
+// App.js
 import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
 
-// USER PAGES
+// 🟢 Storage Seeds
+import { seedCategories, seedProducts } from "./utils/storage";
+
+// ================= USER PAGES =================
 import Shop from "./pages/user/shop";
 import ProductDetail from "./components/ProductDetail";
 import Search from "./pages/user/Search";
 import Checkout from "./pages/user/Checkout";
 import Invoice from "./pages/user/Invoice";
 
-// ADMIN PAGES
+// ================= ADMIN PAGES =================
 import AddProduct from "./pages/admin/addProduct";
 import AddCatagory from "./pages/admin/AddCategory";
 import Orders from "./pages/admin/Orders";
@@ -28,6 +33,12 @@ import About from "./components/about";
 import CartPage from "./components/Cart";
 
 function App() {
+  // 🔹 Seed Categories + Products on App load
+  useEffect(() => {
+    seedCategories(); // only if empty
+    seedProducts();   // overwrite every time for demo
+  }, []);
+
   return (
     <>
       {/* 🔥 Navbar */}
@@ -35,14 +46,12 @@ function App() {
 
       {/* 🔄 Routes */}
       <Routes>
-
         {/* ================= USER ROUTES ================= */}
         <Route path="/" element={<Home />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/invoice" element={<Invoice />} />
-
         <Route path="/product/:id" element={<ProductDetail />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/about" element={<About />} />
@@ -58,12 +67,11 @@ function App() {
             </ProtectedRoute>
           }
         >
-          {/* 👇 Nested Routes */}
+          {/* 👇 Nested Admin Routes */}
           <Route path="orders" element={<Orders />} />
           <Route path="add-product" element={<AddProduct />} />
           <Route path="add-category" element={<AddCatagory />} />
         </Route>
-
       </Routes>
 
       {/* 🔥 Footer */}
