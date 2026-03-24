@@ -10,7 +10,6 @@ const Navbar = () => {
   const [categories, setCategories] = useState([]);
   const [open, setOpen] = useState(false);
 
-  // 🔥 SEARCH STATE
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
@@ -32,7 +31,6 @@ const Navbar = () => {
     return () => window.removeEventListener('storage', handleStorageChange);
   }, []);
 
-  // 🔥 DEBOUNCE SEARCH
   useEffect(() => {
     const delay = setTimeout(() => {
       if (search.trim() !== "") {
@@ -44,8 +42,9 @@ const Navbar = () => {
   }, [search]);
 
   return (
-    <header className="w-full border-b border-gray-800 bg-[#0f172a] text-white shadow-xl relative">
-      
+    // ✅ NAVBAR KO TOP LAYER PE LE AYA
+    <header className="w-full border-b border-gray-800 bg-[#0f172a] text-white shadow-xl relative z-[9999]">
+
       <div className="max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between">
 
         {/* LEFT */}
@@ -65,10 +64,11 @@ const Navbar = () => {
           <Link to="/about">About</Link>
           <Link to="/shop">Shop</Link>
 
+          {/* ✅ FINAL DROPDOWN FIX */}
           <div className="relative group">
             <span>Categories</span>
 
-            <div className="absolute hidden group-hover:block bg-white text-black mt-2 w-44 rounded shadow">
+            <div className="absolute hidden group-hover:block bg-white text-black mt-2 w-44 rounded shadow z-[9999]">
               <Link to="/shop?category=All" className="block px-4 py-2">All</Link>
 
               {categories.map((cat) => (
@@ -85,7 +85,7 @@ const Navbar = () => {
         {/* RIGHT */}
         <div className="flex items-center gap-5">
 
-          {/* 🔥 SEARCH */}
+          {/* SEARCH */}
           <div className="hidden md:flex items-center bg-gray-800 rounded-full px-4 py-2">
             <input
               value={search}
@@ -127,7 +127,7 @@ const Navbar = () => {
 
         <div className="flex flex-col gap-6 px-6">
           <Link to="/" onClick={() => setOpen(false)}>Home</Link>
-          <Link to="/about" onClick={() => setOpen(false)}>About</Link> {/* ✅ FIX */}
+          <Link to="/about" onClick={() => setOpen(false)}>About</Link>
           <Link to="/shop" onClick={() => setOpen(false)}>Shop</Link>
 
           {categories.map((cat) => (
@@ -136,7 +136,7 @@ const Navbar = () => {
             </Link>
           ))}
 
-          <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link> {/* ✅ FIX */}
+          <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
         </div>
       </div>
 

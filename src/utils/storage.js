@@ -61,13 +61,13 @@ export const seedCategories = () => {
   const existing = getCatagories();
   if (existing.length === 0) {
     const categories = [
-      { id: 1, input: "Clothing" },
-      { id: 2, input: "Shoes" },
-      { id: 3, input: "Accessories" },
-      { id: 4, input: "Bags" },
-      { id: 5, input: "Watches" },
-      { id: 6, input: "Hats" },
-      { id: 7, input: "Jewelry" },
+      { id: 1, input: "Frocks" },
+      { id: 2, input: "lawn" },
+      { id: 3, input: "Hoodies" },
+      { id: 4, input: "jackets" },
+      { id: 5, input: "unsticthed" },
+      { id: 6, input: "designed" },
+      { id: 7, input: "bridal" },
       { id: 8, input: "Sunglasses" }
     ];
     saveCatagories(categories);
@@ -105,7 +105,7 @@ export const seedProducts = () => {
       description: "Comfortable and trendy sneakers",
       status: "active",
       images: [
-        "https://images.unsplash.com/photo-1528701800489-20be3c6d5b03"
+        "https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8c25lYWtlcnN8ZW58MHx8MHx8fDA%3D"
       ],
       variants: [
         { size: "42", color: "white", stock: 8 },
@@ -121,7 +121,7 @@ export const seedProducts = () => {
       description: "Durable and stylish leather backpack",
       status: "active",
       images: [
-        "https://images.unsplash.com/photo-1592503259480-6b8a4c1e163e"
+        "https://images.unsplash.com/photo-1549206652-ad0355aadd11?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8bGVhdGhlciUyMGJhZ3BhY2t8ZW58MHx8MHx8fDA%3D"
       ],
       variants: [
         { size: "One Size", color: "brown", stock: 12 },
@@ -137,7 +137,7 @@ export const seedProducts = () => {
       description: "Classic aviator style sunglasses",
       status: "active",
       images: [
-        "https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb"
+        "https://plus.unsplash.com/premium_photo-1692809752607-bba1a344fdec?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8QXZpYXRvciUyMFN1bmdsYXNzZXN8ZW58MHx8MHx8fDA%3D"
       ],
       variants: [
         { size: "One Size", color: "black", stock: 20 },
@@ -153,7 +153,7 @@ export const seedProducts = () => {
       description: "Elegant silver necklace for every occasion",
       status: "active",
       images: [
-        "https://images.unsplash.com/photo-1591641922260-3f7b5c5c7b0e"
+        "https://images.unsplash.com/photo-1601544737793-0d21af535968?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8U2lsdmVyJTIwTmVja2xhY2V8ZW58MHx8MHx8fDA%3D"
       ],
       variants: [
         { size: "One Size", color: "silver", stock: 15 }
@@ -168,7 +168,7 @@ export const seedProducts = () => {
       description: "Soft cotton casual t-shirt",
       status: "active",
       images: [
-        "https://images.unsplash.com/photo-1583267740963-29f1527b5b3b"
+        "https://images.unsplash.com/photo-1674907683352-267e2ab6ba50?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
       ],
       variants: [
         { size: "S", color: "white", stock: 12 },
@@ -185,7 +185,7 @@ export const seedProducts = () => {
       description: "Trendy hat to complete your outfit",
       status: "active",
       images: [
-        "https://images.unsplash.com/photo-1593032465170-b8b1cce4b3f3"
+        "https://images.unsplash.com/photo-1745284504955-b72d183af1f7?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fFN0eWxpc2glMjBIYXR8ZW58MHx8MHx8fDA%3D"
       ],
       variants: [
         { size: "M", color: "black", stock: 10 },
@@ -201,7 +201,7 @@ export const seedProducts = () => {
       description: "Luxury watch for special occasions",
       status: "active",
       images: [
-        "https://images.unsplash.com/photo-1519741495485-df29b2b89a4e"
+        "https://plus.unsplash.com/premium_photo-1728075657978-30fee00e72a6?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8RWxlZ2FudCUyMFdhdGNofGVufDB8fDB8fHww"
       ],
       variants: [
         { size: "One Size", color: "black", stock: 5 },
@@ -217,7 +217,7 @@ export const seedProducts = () => {
       description: "Durable leather belt for daily wear",
       status: "active",
       images: [
-        "https://images.unsplash.com/photo-1573821663917-2d122a414ae8"
+        "https://images.unsplash.com/photo-1637868796504-32f45a96d5a0?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fExlYXRoZXIlMjBCZWx0fGVufDB8fDB8fHww"
       ],
       variants: [
         { size: "M", color: "black", stock: 20 },
@@ -233,7 +233,7 @@ export const seedProducts = () => {
       description: "Comfortable socks pack for sports and daily wear",
       status: "active",
       images: [
-        "https://images.unsplash.com/photo-1583337130417-2b3a1255f849"
+        "https://plus.unsplash.com/premium_photo-1750895096925-903f7ef8c1ff?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTN8fFNwb3J0JTIwU29ja3MlMjBQYWNrfGVufDB8fDB8fHww"
       ],
       variants: [
         { size: "M", color: "white", stock: 30 },
