@@ -42,48 +42,59 @@ const Navbar = () => {
   }, [search]);
 
   return (
-    // ✅ NAVBAR KO TOP LAYER PE LE AYA
     <header className="w-full border-b border-gray-800 bg-[#0f172a] text-white shadow-xl relative z-[9999]">
 
-      <div className="max-w-7xl mx-auto px-6 md:px-10 py-5 flex items-center justify-between">
+      {/* 🔧 IMPROVED PADDING FOR MOBILE */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 py-3 md:py-5 flex items-center justify-between">
 
         {/* LEFT */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 md:gap-4">
+
           <button className="md:hidden" onClick={() => setOpen(true)}>
-            <TableOfContents size={30} />
+            <TableOfContents size={28} />
           </button>
 
           <Link to="/">
-            <img src={logo} alt="logo" className="h-14 md:h-20" />
+            {/* ✅ FIXED LOGO RESPONSIVENESS */}
+            <img
+              src={logo}
+              alt="logo"
+              className="h-20 sm:h-24 md:h-20 lg:h-24 w-auto object-contain"
+            />
           </Link>
+
         </div>
 
         {/* DESKTOP NAV */}
-        <nav className="hidden md:flex items-center gap-12 text-gray-300">
-          <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-          <Link to="/shop">Shop</Link>
+        <nav className="hidden md:flex items-center gap-10 text-gray-300">
+          <Link to="/" className="hover:text-white transition">Home</Link>
+          <Link to="/about" className="hover:text-white transition">About</Link>
+          <Link to="/shop" className="hover:text-white transition">Shop</Link>
 
-          {/* ✅ FINAL DROPDOWN FIX */}
+          {/* DROPDOWN */}
           <div className="relative group">
-            <span>Categories</span>
+            <span className="cursor-pointer hover:text-white transition">Categories</span>
 
             <div className="absolute hidden group-hover:block bg-white text-black mt-2 w-44 rounded shadow z-[9999]">
-              <Link to="/shop?category=All" className="block px-4 py-2">All</Link>
+              <Link to="/shop?category=All" className="block px-4 py-2 hover:bg-gray-100">All</Link>
 
               {categories.map((cat) => (
-                <Link key={cat.id} to={`/shop?category=${cat.input}`} className="block px-4 py-2">
+                <Link
+                  key={cat.id}
+                  to={`/shop?category=${cat.input}`}
+                  className="block px-4 py-2 hover:bg-gray-100"
+                >
                   {cat.input}
                 </Link>
               ))}
             </div>
           </div>
 
-          <Link to="/contact">Contact</Link>
+          <Link to="/contact" className="hover:text-white transition">Contact</Link>
         </nav>
 
         {/* RIGHT */}
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-4 md:gap-5">
 
           {/* SEARCH */}
           <div className="hidden md:flex items-center bg-gray-800 rounded-full px-4 py-2">
@@ -92,11 +103,11 @@ const Navbar = () => {
               onChange={(e) => setSearch(e.target.value)}
               type="text"
               placeholder="Search products..."
-              className="bg-transparent outline-none px-3 w-44"
+              className="bg-transparent outline-none px-3 w-40 lg:w-44"
             />
             <button
               onClick={() => navigate(`/search?q=${search}`)}
-              className="bg-yellow-400 text-black px-4 py-2 rounded-full"
+              className="bg-yellow-400 text-black px-4 py-2 rounded-full hover:scale-105 transition"
             >
               Search
             </button>
@@ -113,25 +124,29 @@ const Navbar = () => {
           </Link>
 
           <Link to="/login">
-            <CircleUserRound size={30} />
+            <CircleUserRound size={28} />
           </Link>
         </div>
       </div>
 
-      {/* SIDEBAR */}
-      <div className={`fixed top-0 left-0 h-full w-72 bg-[#0f172a] z-50 transform ${open ? "translate-x-0" : "-translate-x-full"} transition`}>
+      {/* MOBILE SIDEBAR */}
+      <div className={`fixed top-0 left-0 h-full w-72 bg-[#0f172a] z-50 transform ${open ? "translate-x-0" : "-translate-x-full"} transition duration-300`}>
 
         <div className="flex justify-end p-4">
           <X onClick={() => setOpen(false)} />
         </div>
 
-        <div className="flex flex-col gap-6 px-6">
+        <div className="flex flex-col gap-6 px-6 text-gray-300">
           <Link to="/" onClick={() => setOpen(false)}>Home</Link>
           <Link to="/about" onClick={() => setOpen(false)}>About</Link>
           <Link to="/shop" onClick={() => setOpen(false)}>Shop</Link>
 
           {categories.map((cat) => (
-            <Link key={cat.id} to={`/shop?category=${cat.input}`} onClick={() => setOpen(false)}>
+            <Link
+              key={cat.id}
+              to={`/shop?category=${cat.input}`}
+              onClick={() => setOpen(false)}
+            >
               {cat.input}
             </Link>
           ))}
@@ -140,7 +155,13 @@ const Navbar = () => {
         </div>
       </div>
 
-      {open && <div onClick={() => setOpen(false)} className="fixed inset-0 bg-black/50"></div>}
+      {/* OVERLAY */}
+      {open && (
+        <div
+          onClick={() => setOpen(false)}
+          className="fixed inset-0 bg-black/50 z-40"
+        />
+      )}
     </header>
   )
 }
